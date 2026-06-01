@@ -1,0 +1,127 @@
+<!doctype html>
+<!--
+  PMIS dashboard — self-contained, no runtime/server, no external assets.
+  Claude regenerates this file from dashboard.md and the data files whenever they change.
+  Replace the {{...}} placeholders and the rows inside each <!-- DATA: ... --> region.
+  Keep this template's structure and styles identical across projects for a consistent look.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PROJECT_NAME}} — Dashboard</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --muted:#94a3b8; --line:#334155;
+    --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);padding:24px}
+  header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+  h1{font-size:20px;margin:0}
+  .meta{color:var(--muted);font-size:13px}
+  .rag{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;color:#0b1220}
+  .rag.green{background:var(--green)} .rag.amber{background:var(--amber)} .rag.red{background:var(--red)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .kpis{display:flex;gap:20px;flex-wrap:wrap}
+  .kpi{min-width:90px}
+  .kpi .n{font-size:22px;font-weight:700}
+  .kpi .l{color:var(--muted);font-size:12px}
+  .pill{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+  .s-green{color:var(--green)} .s-amber{color:var(--amber)} .s-red{color:var(--red)}
+  footer{color:var(--muted);font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>{{PROJECT_NAME}}</h1>
+      <div class="meta">{{CLIENT}} · PM {{PM}} · PoP {{POP_START}} → {{POP_END}}</div>
+    </div>
+    <span class="rag {{RAG_CLASS}}">{{RAG_LABEL}}</span>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Budget</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="n">{{BUDGET}}</div><div class="l">Budget</div></div>
+        <div class="kpi"><div class="n">{{ACTUAL}}</div><div class="l">Actual</div></div>
+        <div class="kpi"><div class="n">{{EAC}}</div><div class="l">Forecast</div></div>
+        <div class="kpi"><div class="n">{{VARIANCE}}</div><div class="l">Variance</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Deliverables &amp; Requirements</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="n">{{DEL_ACCEPTED}}/{{DEL_TOTAL}}</div><div class="l">Deliverables accepted</div></div>
+        <div class="kpi"><div class="n">{{REQ_VERIFIED}}/{{REQ_TOTAL}}</div><div class="l">Requirements verified</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Next milestones</h2>
+      <table>
+        <tr><th>Milestone</th><th>Forecast</th><th>Status</th></tr>
+        <!-- DATA: milestones — one <tr> per milestone, status class s-green/s-amber/s-red -->
+        <tr><td>{{MS_NAME}}</td><td>{{MS_FORECAST}}</td><td class="s-green">{{MS_STATUS}}</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Open risks ({{RISK_OPEN}})</h2>
+      <table>
+        <tr><th>ID</th><th>Description</th><th>Score</th></tr>
+        <!-- DATA: top 3 open risks by score -->
+        <tr><td>{{RISK_ID}}</td><td>{{RISK_DESC}}</td><td>{{RISK_SCORE}}</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Open issues ({{ISSUE_OPEN}})</h2>
+      <table>
+        <tr><th>ID</th><th>Description</th><th>Severity</th></tr>
+        <!-- DATA: top 3 open issues by severity -->
+        <tr><td>{{ISS_ID}}</td><td>{{ISS_DESC}}</td><td>{{ISS_SEV}}</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Overdue tasks</h2>
+      <table>
+        <tr><th>ID</th><th>Title</th><th>Owner</th><th>Due</th></tr>
+        <!-- DATA: tasks past due and not done -->
+        <tr><td>{{TASK_ID}}</td><td>{{TASK_TITLE}}</td><td>{{TASK_OWNER}}</td><td>{{TASK_DUE}}</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Pending change requests</h2>
+      <table>
+        <tr><th>ID</th><th>Description</th><th>Type</th></tr>
+        <!-- DATA: change requests with status proposed -->
+        <tr><td>{{CR_ID}}</td><td>{{CR_DESC}}</td><td>{{CR_TYPE}}</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Recent decisions</h2>
+      <table>
+        <tr><th>ID</th><th>Date</th><th>Decision</th></tr>
+        <!-- DATA: most recent decisions -->
+        <tr><td>{{DEC_ID}}</td><td>{{DEC_DATE}}</td><td>{{DEC_TEXT}}</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <footer>Generated from markdown on {{GENERATED_DATE}} · source of truth is dashboard.md and the data files</footer>
+</body>
+</html>
