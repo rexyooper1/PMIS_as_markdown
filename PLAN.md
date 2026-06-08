@@ -1,4 +1,4 @@
-##PMIS through markdown files
+## PMIS through markdown files
 
 Objective: To create a project management PMIS throuhg nothing more than markdown files. Each repo will be instantiated for each project. Information that needs to be stored in each repo is: 
 - Solicitation docs. RFQ, RFQ, etc. 
