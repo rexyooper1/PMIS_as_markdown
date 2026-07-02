@@ -24,6 +24,7 @@ All files carry frontmatter with at least `artifact`, `project`, and `updated`.
 | `project-plan.md` | B | Charter: objectives, scope, approach, governance. Frontmatter holds project/contract/PoP/budget. |
 | `dashboard.md` | B | Rollup, source of truth for the dashboard. |
 | `dashboard.html` | — | Generated from `dashboard.md` + data files. Regenerate on change. |
+| `kanban.html` | — | Generated from `tasks.md`; view-only board grouped by task status. Regenerate on change. |
 | `change-log.md` | A | Append-only data audit trail. |
 | `requirements.md` | A | REQ — what must be delivered. |
 | `deliverables.md` | A | DEL — what gets produced/handed over. |
@@ -83,6 +84,13 @@ is self-contained (inline CSS, no server, no external assets) so it opens direct
 looks identical across every project. Fill the `{{...}}` placeholders and the rows inside each
 `<!-- DATA: ... -->` region; **do not** change its structure or styles — that's what keeps projects
 consistent.
+
+`kanban.html` follows the same rule: it is a self-contained, view-only board regenerated from its
+source (`tasks.md`) whenever tasks change, with cards grouped into the `todo | in-progress | blocked |
+done` columns. `tasks.md` stays the source of truth — the board is derived, never edited directly —
+and its structure/styles must stay unchanged across projects. Regenerating a derived view
+(`dashboard.html` or `kanban.html`) is not itself a project-data change, so it appends no
+`change-log.md` row.
 
 ## Instantiating a project
 

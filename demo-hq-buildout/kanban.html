@@ -1,0 +1,165 @@
+<!doctype html>
+<!--
+  PMIS task board — self-contained, no runtime/server, no external assets.
+  Claude regenerates this file from tasks.md whenever it changes (view-only; tasks.md is the source of truth).
+  Replace the {{...}} placeholders and the cards inside each DATA region (one card article per task).
+  Keep this template's structure and styles identical across projects for a consistent look.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HQ 3rd-Floor Build-Out — Task Board</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --muted:#94a3b8; --line:#334155;
+    --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --blue:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);padding:24px}
+  header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+  h1{font-size:20px;margin:0}
+  .meta{color:var(--muted);font-size:13px}
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+  .col{background:transparent;min-width:0}
+  .col > h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+            margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .col > h2 .count{background:var(--line);color:var(--ink);border-radius:999px;
+                   padding:1px 8px;font-size:12px;font-weight:600;letter-spacing:0}
+  .col.todo > h2 .dot,.col.doing > h2 .dot,.col.blocked > h2 .dot,.col.done > h2 .dot{
+    width:8px;height:8px;border-radius:50%;display:inline-block}
+  .col.todo .dot{background:var(--muted)}
+  .col.doing .dot{background:var(--blue)}
+  .col.blocked .dot{background:var(--red)}
+  .col.done .dot{background:var(--green)}
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);
+        border-radius:10px;padding:12px}
+  .col.todo .card{border-left-color:var(--muted)}
+  .col.doing .card{border-left-color:var(--blue)}
+  .col.blocked .card{border-left-color:var(--red)}
+  .col.done .card{border-left-color:var(--green)}
+  .card .id{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.03em}
+  .card .title{margin:2px 0 8px;font-weight:600}
+  .card.done .title{color:var(--muted);text-decoration:line-through}
+  .row{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}
+  .row .due.overdue{color:var(--red);font-weight:600}
+  .bar{height:6px;background:var(--line);border-radius:999px;margin-top:8px;overflow:hidden}
+  .bar > span{display:block;height:100%;background:var(--green);border-radius:999px}
+  .links{margin-top:8px;color:var(--muted);font-size:12px}
+  .links span{margin-right:10px}
+  footer{color:var(--muted);font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>HQ 3rd-Floor Build-Out — Task Board</h1>
+      <div class="meta">HQBO-2026 · updated 2026-06-01</div>
+    </div>
+  </header>
+
+  <div class="board">
+    <section class="col todo">
+      <h2><span class="dot"></span>To Do <span class="count">3</span></h2>
+      <div class="stack">
+        <!-- DATA: tasks with status = todo — one <article class="card"> per task -->
+        <article class="card">
+          <div class="id">TASK-006</div>
+          <div class="title">MEP rough-in</div>
+          <div class="row"><span class="owner">Marco Ortiz</span><span class="due">due 2026-07-08</span></div>
+          <div class="bar"><span style="width:0%"></span></div>
+          <div class="links"><span>Depends on TASK-004</span><span>DEL-003</span></div>
+        </article>
+        <article class="card">
+          <div class="id">TASK-009</div>
+          <div class="title">Schedule framing inspection</div>
+          <div class="row"><span class="owner">Sam Delgado</span><span class="due">due 2026-06-18</span></div>
+          <div class="bar"><span style="width:0%"></span></div>
+          <div class="links"><span>Depends on TASK-004</span><span>DEL-002</span></div>
+        </article>
+        <article class="card">
+          <div class="id">TASK-010</div>
+          <div class="title">Final inspections &amp; CO walkthrough</div>
+          <div class="row"><span class="owner">Sam Delgado</span><span class="due">due 2026-09-15</span></div>
+          <div class="bar"><span style="width:0%"></span></div>
+          <div class="links"><span>Depends on TASK-006</span><span>DEL-005</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="col doing">
+      <h2><span class="dot"></span>In Progress <span class="count">2</span></h2>
+      <div class="stack">
+        <!-- DATA: tasks with status = in-progress — one <article class="card"> per task -->
+        <article class="card">
+          <div class="id">TASK-004</div>
+          <div class="title">Hang and finish drywall</div>
+          <div class="row"><span class="owner">Marco Ortiz</span><span class="due">due 2026-06-12</span></div>
+          <div class="bar"><span style="width:60%"></span></div>
+          <div class="links"><span>Depends on TASK-003</span><span>DEL-002</span></div>
+        </article>
+        <article class="card">
+          <div class="id">TASK-008</div>
+          <div class="title">Procure conference AV gear</div>
+          <div class="row"><span class="owner">AV Subcontractor</span><span class="due overdue">due 2026-05-29</span></div>
+          <div class="bar"><span style="width:40%"></span></div>
+          <div class="links"><span>DEL-004</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="col blocked">
+      <h2><span class="dot"></span>Blocked <span class="count">1</span></h2>
+      <div class="stack">
+        <!-- DATA: tasks with status = blocked — one <article class="card"> per task -->
+        <article class="card">
+          <div class="id">TASK-007</div>
+          <div class="title">Upgrade electrical panel</div>
+          <div class="row"><span class="owner">Marco Ortiz</span><span class="due overdue">due 2026-05-30</span></div>
+          <div class="bar"><span style="width:10%"></span></div>
+          <div class="links"><span>DEL-003</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="col done">
+      <h2><span class="dot"></span>Done <span class="count">4</span></h2>
+      <div class="stack">
+        <!-- DATA: tasks with status = done — one <article class="card done"> per task -->
+        <article class="card done">
+          <div class="id">TASK-001</div>
+          <div class="title">Submit permit application</div>
+          <div class="row"><span class="owner">Sam Delgado</span><span class="due">due 2026-03-10</span></div>
+          <div class="bar"><span style="width:100%"></span></div>
+          <div class="links"><span>DEL-001</span></div>
+        </article>
+        <article class="card done">
+          <div class="id">TASK-002</div>
+          <div class="title">Demolition of existing build-out</div>
+          <div class="row"><span class="owner">Marco Ortiz</span><span class="due">due 2026-04-20</span></div>
+          <div class="bar"><span style="width:100%"></span></div>
+          <div class="links"><span>DEL-002</span></div>
+        </article>
+        <article class="card done">
+          <div class="id">TASK-003</div>
+          <div class="title">Frame partitions and demising walls</div>
+          <div class="row"><span class="owner">Marco Ortiz</span><span class="due">due 2026-05-20</span></div>
+          <div class="bar"><span style="width:100%"></span></div>
+          <div class="links"><span>DEL-002</span></div>
+        </article>
+        <article class="card done">
+          <div class="id">TASK-005</div>
+          <div class="title">Order long-lead HVAC units</div>
+          <div class="row"><span class="owner">Marco Ortiz</span><span class="due">due 2026-04-15</span></div>
+          <div class="bar"><span style="width:100%"></span></div>
+          <div class="links"><span>DEL-003</span></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer>Generated from tasks.md on 2026-07-02 · source of truth is tasks.md</footer>
+</body>
+</html>
